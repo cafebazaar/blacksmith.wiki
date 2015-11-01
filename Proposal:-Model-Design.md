@@ -8,7 +8,7 @@ aghajoon
   │   │   └─ deis
   │   ├─ ignition-config
   │   │   └─ bootstrap-disk
-  │   └─ variables
+  │   └─ settings
   ├─ postgres-farm                (another group)
   │    ⋱
   └─ nodes
@@ -37,15 +37,15 @@ write_files:
       public_ipv4={{.IP}}
 ```
 
-### Example content for key=`aghajoon/postgres-farm/variables`
+### Example content for key=`aghajoon/postgres-farm/settings`
 ```yaml
 coreos-version: 766.4.0             # Required key
 dhcp-range: 10.0.14.1,10.0.15.254   # Optional, no dhcp-range means no IP assignment
 ssh_authorized_keys:
   - "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC0g+ZTxC7weoIJLUafOgrm+h..."
-auto-config:                        # Necessary configs for these services will
-  - etcd2                           # automatically be added to cloud-config
-  - fleet
+variables:
+  - etcd2-discovery: https://discovery.etcd.io/123456abcdef
+  - toolbox-docker-image: alpine
 ```
 
 ### Example content for key=`aghajoon/nodes/382c4ab5f7a3`
