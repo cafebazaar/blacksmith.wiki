@@ -2,7 +2,7 @@
 AghaJoon is able to configure machines in several steps. In this proposal, we propose how AghaJoon should give access to the operator to manage the boot process, and we'll go in depth on how this configuration will be stored.
 
 ## DHCP request
-The only management option for the operator in this step will be a flag introduced in #1. To have a reliable and stable cluster, we've to store the lease data (the IP assigned to the machine mac) to assign the same IP address on every boot, but this data will not be editable by the operator.
+The only management option for the operator in this step will be a flag introduced in [issue #1](https://github.com/cafebazaar/aghajoon/issues/1). To have a reliable and stable cluster, we've to store the lease data (the IP assigned to the machine mac) to assign the same IP address on every boot, but this data will not be editable by the operator.
 
 ## PXE Parameters
 AghaJoon passes generated parameters to the kernel of the CoreOS, to pass the address of ignition-config and cloud-config. The only parameter which is going to be configurable in this step is the CoreOS version. We expect that a sub-directory (named `766.4.0` for example) with the corresponding kernel (named `coreos_production_pxe.vmlinuz`) and initrd (named `coreos_production_pxe_image.cpio.gz`) be present inside `images` sub-directory of the workspace directory.
